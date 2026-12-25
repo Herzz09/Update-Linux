@@ -6,7 +6,7 @@
 
 **Name:** up.sh
 
-Update apps in the linux
+Update apps using different commands on Linux
 
 
 ## 1. Save the file on desktop.
