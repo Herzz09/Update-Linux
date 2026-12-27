@@ -20,7 +20,7 @@ sudo apt upgrade -y
 sudo apt full-upgrade -y
 
 #####################################################################
-sudo apt dist-upgrade
+sudo apt dist-upgrade -y
 
 #####################################################################
 command -v snap >/dev/null || sudo apt install -y snapd
@@ -35,19 +35,19 @@ sudo systemctl enable --now snapd apparmor
 sudo snap wait system seed.loaded
 
 #####################################################################
-sudo snap refresh
+sudo snap refresh -y
 
-flatpak update
-
-#####################################################################
-sudo fwupdmgr refresh
-
-sudo fwupdmgr update
+sudo flatpak update -y
 
 #####################################################################
-sudo apt clean
+sudo fwupdmgr refresh -y
 
-sudo apt autoremove
+sudo fwupdmgr update -y
+
+#####################################################################
+sudo apt clean -y
+
+sudo apt autoremove -y
 
 #####################################################################
 echo ""
