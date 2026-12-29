@@ -15,46 +15,21 @@ echo ""
 #####################################################################
 sudo apt update -y
 
-sudo apt upgrade -y
+sudo apt upgrade -y 2> /dev/null
 
-sudo apt full-upgrade -y
-
-#####################################################################
-sudo apt dist-upgrade -y
+sudo apt full-upgrade -y 2> /dev/null
 
 #####################################################################
-command -v snap >/dev/null || sudo apt install -y snapd
+sudo apt clean -y 2> /dev/null
 
-command -v flatpak >/dev/null || sudo apt install -y flatpak
-
-command -v fwupdmgr >/dev/null || sudo apt install -y fwupd
-
-#####################################################################
-sudo systemctl enable --now snapd apparmor
-
-sudo snap wait system seed.loaded
-
-#####################################################################
-sudo snap refresh -y
-
-sudo flatpak update -y
-
-#####################################################################
-sudo fwupdmgr refresh -y
-
-sudo fwupdmgr update -y
-
-#####################################################################
-sudo apt clean -y
-
-sudo apt autoremove -y
-
+sudo apt autoremove -y 2> /dev/null
 #####################################################################
 echo ""
 read -r -p "Do you want to restart the computer now? (y/N): " answer
 
 #####################################################################
-if [[ "$answer" =~ ^[Yy]([Ee][Ss])?$ ]]; then
+if [ "$answer" == ^[Yy]]; 
+then
     echo "Restarting..."
     sudo reboot
 else
