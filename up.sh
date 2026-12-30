@@ -50,7 +50,7 @@ sudo apt clean
 # 6.0. | Question if you want restart
 echo
 while true; do
-    read -r -p "Do you want to restart the computer now? (Y/n) " answer
+    read -r -p "Do you want to restart the PC now? (Y/n) " answer
 
 #############################################################
 # 7.0. | Case for each response 
